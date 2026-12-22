@@ -1,7 +1,7 @@
 /* Avtoplac · service worker – igra deluje brez interneta.
    Ob vsaki novi izdaji povečaj CACHE, da igralci dobijo novo različico. */
-const CACHE = 'avtoplac-v1.0.0';
-const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./fonts/baloo-2-latin-ext.woff2", "./fonts/baloo-2-latin.woff2", "./fonts/nunito-latin-ext.woff2", "./fonts/nunito-latin.woff2"];
+const CACHE = 'avtoplac-v1.2.0';
+const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./fonts/LICENSE-baloo-2.txt", "./fonts/LICENSE-nunito.txt", "./fonts/baloo-2-latin-ext.woff2", "./fonts/baloo-2-latin.woff2", "./fonts/nunito-latin-ext.woff2", "./fonts/nunito-latin.woff2"];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 // brišemo samo svoje stare različice: predpomnilnik si delijo vse igre na raxdev-apps.github.io
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('avtoplac-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
