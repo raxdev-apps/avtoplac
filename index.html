@@ -8,6 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Avtoplac">
 <meta property="og:type" content="website"><meta property="og:title" content="Avtoplac: Car Dealer Tycoon by RAXDEV"><meta property="og:description" content="Od blatnega makadama do steklenega salona."><meta property="og:url" content="https://raxdev-apps.github.io/avtoplac/"><meta property="og:image" content="https://raxdev-apps.github.io/avtoplac/icons/og.png"><meta name="twitter:card" content="summary_large_image">
 <!-- RAXDEV Cloud: ena Google prijava in shranjevanje v oblak za vse aplikacije. Mora biti pred igro. -->
+<script src="/assets/rx-cloud/rx-znaki.js" data-dom defer></script>
 <script src="/assets/rx-cloud/rx-cloud.js"></script>
 <script src="/assets/rx-cloud/rx-shop.js"></script>
 <script>if (window.RXCloud) (function () {
@@ -369,7 +370,7 @@ function hint(){const c=S.cars,b=S.buyers[0];
  if(c.length<slots()&&S.ads.some(a=>a.ask*.75<=S.cash)&&(!c.length||S.sold<2))return['Imava prostor in denar. Pojdiva na lov za novim avtom!','Oglasi','tab:ads'];
  if(aucIn()==0&&opn('auc')&&c.length<slots()&&S.cash>700)return['Danes je velika dražba! Viktor od čez cesto je že tam.','Na dražbo','auc'];
  return['Za danes ni več kupcev. Prešteješ denar in greva spat?','Končaj dan','night']}
-const gemI='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l5 7-11 12L1 10z" fill="#4db8f0"/><path d="M6 3l3 7H1zM18 3l5 7h-8z" fill="#9adcff"/><path d="M9 10h6l-3 12z" fill="#7accf7"/><path d="M6 3h12l-3 7H9z" fill="#d4f1ff"/></svg>';
+const gemI='<i class="ic" data-rxu style="font-size:17px;font-style:normal">💎</i>';
 const ekB=()=>{if(!EK||!(S.sold||S.day>1))return'';const b=EK.balance(),k=S.bt>=quota()&&S.cars.some(c=>c.sale)&&(S.xb?.d!=S.day||S.xb.n<2);return `<button class="eko" data-a="eko:${k?'kupec':''}" aria-label="Trgovina in menjalnica">${gemI}<span>${k?'Kupec +1':b.ok?b.gem:'Trgovina'}</span></button>`};
 function lot(){const n=nxt(),h=hint(),t=S.jobs,dn=t.filter(j=>j.h>=j.n&&!j.c).length;const sky=mix(['#8fd4e6','#74c5ec','#ff9b7e'][TD],'#aab4bd',/dez|nevihta|megla|sneg/.test(S.wx)?.45:0),out=`<div id="lot" style="background:linear-gradient(${sky} 50%,${gr(S.lvl)} 50%)"><div id="stage">${scene(S.lvl,S.up)}
  ${SLT(S.lvl).map((s,i)=>{const c=S.cars[i],p=`left:${s[0]/4}%;top:${s[1]/5.6}%;width:${s[2]/4}%`;if(!c)return `<button class="slot free" data-a="tab:ads" aria-label="Kupi nov avto" style="${p};aspect-ratio:2.25"><span>${ic('plus',22)}</span>Prosto</button>`;
